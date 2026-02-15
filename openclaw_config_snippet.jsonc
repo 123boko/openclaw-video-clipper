@@ -1,0 +1,51 @@
+// ============================================================
+// 🎬 VIDEO CLIPPER — openclaw.json Config Snippet
+// ============================================================
+// 
+// INSTRUKSI:
+// Buka file ~/.openclaw/openclaw.json lalu tambahkan section
+// berikut ke dalam object "agents". JANGAN timpa config yang
+// sudah ada — merge/tambahkan saja.
+//
+// Jika belum ada key "agents" di openclaw.json, tambahkan:
+//   "agents": { ... }
+//
+// ============================================================
+
+{
+  "agents": {
+    "video-clipper": {
+      "name": "Video Clipper",
+      "emoji": "🎬",
+      "model": {
+        "primary": "claude-sonnet-4-20250514"
+      },
+      "workspace": "~/.openclaw/agents/video-clipper",
+      "skills": [
+        "video-clipper",
+        "video-trimmer",
+        "video-merger",
+        "video-subtitles",
+        "video-audio",
+        "video-export",
+        "video-ai-clipper"
+      ],
+      "tools": {
+        "shell": true,
+        "files": true,
+        "agentToAgent": false
+      },
+      "sandbox": {
+        "enabled": true,
+        "allowedPaths": [
+          "/tmp/openclaw-video/",
+          "~/.openclaw/workspace/"
+        ]
+      }
+    }
+  },
+  "agents.defaults.subagents": {
+    "maxConcurrent": 4,
+    "maxDepth": 2
+  }
+}
